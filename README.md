@@ -1,81 +1,78 @@
 # CloudNotes
 
-CloudNotes is a MERN stack application that allows users to securely register, log in, and manage their personal notes in the cloud.
+> **Portfolio status: Archived learning project.** This repository is kept as an early MERN CRUD project and is not one of the primary projects on my engineering portfolio.
 
-## 🚀 Features
+CloudNotes is a MERN application for authenticated users to create, read, update, and delete personal notes.
 
-*   **User Authentication**: Secure registration and login using JWT (JSON Web Tokens) and Bcrypt.
-*   **Create, Read, Update, Delete (CRUD)**: Full management of notes.
-*   **Responsive Design**: Works on desktop and mobile devices.
-*   **RESTful API**: specific endpoints for auth and note management.
+## What it demonstrates
 
-## 🛠️ Tech Stack
+- JWT-based authentication
+- Password hashing with bcrypt
+- REST API design
+- MongoDB persistence with Mongoose
+- React frontend and routing
+- Basic CRUD application structure
 
-*   **Frontend**: React.js, React Router
-*   **Backend**: Node.js, Express.js
-*   **Database**: MongoDB (Mongoose)
-*   **Authentication**: JWT, Bcrypt
+## Tech stack
 
-## ⚙️ Usage Application Locally
+- **Frontend:** React.js, React Router
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB, Mongoose
+- **Authentication:** JWT, bcrypt
+
+## Run locally
 
 ### Prerequisites
 
-*   Node.js (v14+)
-*   MongoDB (Local or Atlas URI)
+- Node.js 18+
+- MongoDB local instance or MongoDB Atlas
 
-### 1. Clone the Repository
+### Clone
+
 ```bash
-git clone <repository-url>
+git clone https://github.com/manvendrarai2002/CloudNotes.git
 cd CloudNotes
 ```
 
-### 2. Backend Setup
+### Backend
+
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file in the `backend` directory:
+Create `backend/.env`:
+
 ```env
 MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
+JWT_SECRET=replace_with_a_long_random_secret
 PORT=5000
 ```
 
-Start the server:
-```bash
-npm start
-```
+Start the server using the backend package's configured start command.
 
-### 3. Frontend Setup
-Open a new terminal:
+### Frontend
+
+In another terminal:
+
 ```bash
 cd frontend
 npm install
-npm start
 ```
 
-Access the app at `http://localhost:3000`.
+Use the frontend package's configured development/start command.
 
-## 🔒 Security
+## API overview
 
-*   Passwords are hashed before saving to the database.
-*   API endpoints are protected via JWT middleware.
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/auth/register` | Register a user |
+| POST | `/api/auth/login` | Authenticate a user |
+| GET | `/api/notes` | List the user's notes |
+| POST | `/api/notes` | Create a note |
+| PUT | `/api/notes/:id` | Update a note |
+| DELETE | `/api/notes/:id` | Delete a note |
 
-## 📡 API Reference
+## Why it is archived
 
-### Authentication
-
-| Method | Endpoint | Description | Body Parameters |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/api/auth/register` | Register a new user | `{ "email": "user@example.com", "password": "password123" }` |
-| `POST` | `/api/auth/login` | Login user & get token | `{ "email": "user@example.com", "password": "password123" }` |
-
-### Notes (Requires `x-auth-token` header)
-
-| Method | Endpoint | Description | Body Parameters |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/api/notes` | Get all user's notes | N/A |
-| `POST` | `/api/notes` | Create a note | `{ "title": "My Note", "content": "Note content..." }` |
-| `PUT` | `/api/notes/:id` | Update a note | `{ "title": "Updated Title", "content": "Updated content..." }` |
-| `DELETE` | `/api/notes/:id` | Delete a note | N/A |
+This project is intentionally not positioned as a flagship portfolio project. My current portfolio prioritizes projects demonstrating real-time systems, backend engineering, AWS/event-driven architecture, and AI/payment integrations.
